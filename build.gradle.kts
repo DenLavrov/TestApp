@@ -16,6 +16,7 @@ buildscript {
 }
 
 tasks.register<Detekt>("detektChanged") {
+    dependsOn(":detekt_rules:build")
     val files = project.findProperty("detekt.changedFiles")
         ?.toString()
         ?.split(",")
@@ -28,10 +29,11 @@ tasks.register<Detekt>("detektChanged") {
 
     setSource(files.map { file(it) })
     config.setFrom(files("$rootDir/detekt.yml"))
-}
-
-tasks.withType<Detekt>().configureEach {
-    dependsOn(":detekt_rules:build")
+    reports {
+        sarif.required.set(true)
+        xml.required.set(false)
+        html.required.set(false)
+    }
     outputs.cacheIf { false }
 }
 
