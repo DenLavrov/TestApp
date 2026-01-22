@@ -45,9 +45,8 @@ jobs:
         run: |
           ./gradlew detektChanged -Pdetekt.changedFiles="${{ steps.changed-files.outputs.files }}"
 
-      - name: Upload report
+      - name: Upload detekt SARIF
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: github/codeql-action/upload-sarif@v3
         with:
-          name: detekt-report
-          path: build/reports/detekt/
+          sarif_file: build/reports/detekt/detekt.sarif
